@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripster — Friends' Trip Planner &amp; DBMS Explorer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">T</div>
+      <div>
+        <h1>Tripster</h1>
+        <p class="subtitle">Friends' Trip Planner &amp; Relational Database Management System</p>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-btn active" data-view="trips">Trips &amp; Finances</button>
+      <button class="nav-btn" data-view="friends">Friends &amp; Travel History</button>
+      <button class="nav-btn" data-view="sql">SQL Console &amp; Queries</button>
+      <button class="btn-outline" id="resetSeedBtn" title="Reset SQLite database to clean seed state">Reset Demo DB</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Global KPI Bar -->
+    <section class="kpi-grid" id="kpiBar"></section>
+
+    <!-- View 1: Trips & Finances -->
+    <section id="view-trips" class="view-panel active">
+      <div class="split-layout">
+        <aside class="sidebar">
+          <div class="panel-header">
+            <h2>All Trips</h2>
+            <button class="btn-primary btn-sm" id="toggleNewTripBtn">+ New Trip</button>
+          </div>
+          <form id="newTripForm" class="inline-form hidden">
+            <input type="text" id="newTripTitle" placeholder="Trip title (e.g. Kerala Backwaters)" required />
+            <div class="row-2">
+              <input type="date" id="newTripStart" required />
+              <input type="date" id="newTripEnd" required />
+            </div>
+            <div class="row-2">
+              <select id="newTripCreator" required></select>
+              <input type="number" id="newTripBudget" placeholder="Budget / person" min="0" step="100" />
+            </div>
+            <button type="submit" class="btn-primary btn-sm">Create Trip</button>
+          </form>
+          <div id="tripList" class="trip-list"></div>
+        </aside>
+
+        <section class="detail-pane" id="tripDetailPane">
+          <div class="empty-state">Select a trip to inspect destinations, members, bookings, expenses, and balances.</div>
+        </section>
+      </div>
+    </section>
+
+    <!-- View 2: Friends & Travel History -->
+    <section id="view-friends" class="view-panel">
+      <div class="card">
+        <div class="panel-header">
+          <h2>Friends Directory &amp; Travel History</h2>
+          <span class="badge badge-neutral">Joined from <code>users</code> &amp; <code>vw_member_travel_history</code></span>
+        </div>
+        <div id="friendsGrid" class="friends-grid"></div>
+      </div>
+    </section>
+
+    <!-- View 3: Live SQL Console & Preset Queries -->
+    <section id="view-sql" class="view-panel">
+      <div class="card">
+        <div class="panel-header">
+          <h2>Interactive SQL Query Suite</h2>
+          <span class="badge badge-neutral">18 Preset Queries from <code>sql/03_queries.sql</code></span>
+        </div>
+        <div class="sql-controls">
+          <select id="sqlPresetSelect"></select>
+          <button class="btn-primary" id="runSqlBtn">Run Query</button>
+        </div>
+        <textarea id="sqlEditor" rows="7" spellcheck="false"></textarea>
+        <div id="sqlMeta" class="sql-meta"></div>
+        <div id="sqlResults" class="table-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
